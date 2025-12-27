@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET English Paper-1 - Part 6</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff3e0; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #e65100, #fb8c00); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #ffe0b2; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ffcc80; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #e65100; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #fff3e0; border-color: #e65100; }
+        #submit-btn { width: 100%; padding: 15px; background: #e65100; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #e65100; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .explanation { margin-top: 10px; padding: 12px; background: #fff3e0; border-radius: 5px; font-size: 0.95rem; color: #bf360c; border: 1px dashed #e65100; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #e65100; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET English Paper-1: Part 6</h1>
+        <p>Direct and Indirect Speech (ప్రత్యక్ష - పరోక్ష కథనాలు)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #bf360c; font-size: 1.2rem;">Time Left: 40:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు చూడండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Report Card</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. Ravi said, 'I am busy.' Change to Indirect Speech:", options: ["Ravi said that he is busy.", "Ravi said that he was busy.", "Ravi said that I was busy.", "Ravi told he was busy."], correct: 1, exp: "Simple Present (am) changes to Simple Past (was). | Direct లో Simple Present ఉంటే Indirect లో Simple Past గా మారుతుంది." },
+        { q: "2. She said, 'I wrote a letter.' Change to Indirect Speech:", options: ["She said that she wrote a letter.", "She said that she had written a letter.", "She said that she has written a letter.", "She said she was writing a letter."], correct: 1, exp: "Simple Past (V2) changes to Past Perfect (had + V3). | Simple Past లోని మాటలు Indirect లో Past Perfect గా మారుతాయి." },
+        { q: "3. He said to me, 'Where are you going?'", options: ["He asked me where was I going.", "He asked me where I was going.", "He told me where I am going.", "He asked me where I went."], correct: 1, exp: "In questions, reporting verb changes to 'asked' and word order becomes assertive (Sub+Verb). | ప్రశ్నలను మార్చేటప్పుడు assertive వాక్య నిర్మాణం రావాలి." },
+        { q: "4. The teacher said, 'The sun rises in the east.'", options: ["The teacher said that the sun rose in the east.", "The teacher said that the sun rises in the east.", "The teacher told the sun rises in the east.", "None"], correct: 1, exp: "Universal truths do not change their tense. | నిత్య సత్యాలు (Universal Truths) మారవు, టెన్స్ అలాగే ఉంటుంది." },
+        { q: "5. Rama said, 'I have finished my work.'", options: ["Rama said that he had finished his work.", "Rama said that he has finished his work.", "Rama said that he finished his work.", "Rama told he has finished work."], correct: 0, exp: "Present Perfect (have + V3) changes to Past Perfect (had + V3). | Present Perfect, Past Perfect గా మారుతుంది." },
+        { q: "6. He said, 'I will go tomorrow.'", options: ["He said that he would go tomorrow.", "He said that he will go the next day.", "He said that he would go the next day.", "He said he goes the next day."], correct: 2, exp: "Will changes to 'would' and tomorrow changes to 'the next day'. | 'Will' - 'would' గా, 'tomorrow' - 'the next day' గా మారుతాయి." },
+        { q: "7. She said, 'Please help me.'", options: ["She said to help her.", "She requested me to help her.", "She told me to help her.", "She asked for help."], correct: 1, exp: "Imperative sentences with 'please' change reporting verb to 'requested'. | 'Please' ఉన్నప్పుడు 'requested' వాడాలి." },
+        { q: "8. 'I am playing now,' he said.", options: ["He said that he was playing now.", "He said that he was playing then.", "He said that he is playing then.", "He said he played then."], correct: 1, exp: "Present Continuous changes to Past Continuous and 'now' to 'then'. | 'Now' పదం 'then' గా మారుతుంది." },
+        { q: "9. He said, 'I can solve this sum.'", options: ["He said that he could solve this sum.", "He said that he could solve that sum.", "He said that he can solve that sum.", "He told he could solve this sum."], correct: 1, exp: "Can changes to 'could' and this changes to 'that'. | 'Can' - 'could' గా, 'this' - 'that' గా మారుతాయి." },
+        { q: "10. He said to her, 'Are you coming?'", options: ["He asked her if she was coming.", "He asked her that she was coming.", "He told her if she was coming.", "He asked if you are coming."], correct: 0, exp: "Yes/No questions use 'if' or 'whether' as a linker. | అవును/కాదు అని సమాధానం వచ్చే ప్రశ్నలకు 'if' లేదా 'whether' వాడాలి." },
+        { q: "11. 'Don't shout,' the teacher said to the boys.", options: ["The teacher said the boys not to shout.", "The teacher ordered the boys not to shout.", "The teacher ordered the boys to not shout.", "The teacher told boys don't shout."], correct: 1, exp: "Negative commands use 'not to + V1'. | నిరాకరణ ఆజ్ఞలకు 'not to' వాడాలి." },
+        { q: "12. He said, 'Alas! I am ruined.'", options: ["He said sadly that he was ruined.", "He exclaimed with sorrow that he was ruined.", "He exclaimed that he is ruined.", "He told he was ruined."], correct: 1, exp: "Exclamatory sentences use 'exclaimed with sorrow/joy'. | ఆశ్చర్యార్థక వాక్యాలకు 'exclaimed with' వాడాలి." },
+        { q: "13. She says, 'I am a student.'", options: ["She says that she was a student.", "She says that she is a student.", "She said that she is a student.", "None"], correct: 1, exp: "If reporting verb is in Present (says), the tense inside doesn't change. | Reporting verb వర్తమాన కాలంలో ఉంటే, లోపలి టెన్స్ మారదు." },
+        { q: "14. My father said, 'Honesty is the best policy.'", options: ["My father said that honesty was the best policy.", "My father said that honesty is the best policy.", "My father told honesty is best policy.", "None"], correct: 1, exp: "Proverbs and habits do not change their tense. | సామెతలు, అలవాట్ల టెన్స్ మారదు." },
+        { q: "15. He said, 'I saw him yesterday.'", options: ["He said that he saw him the day before.", "He said that he had seen him the day before.", "He said that he had seen him yesterday.", "He told he seen him before."], correct: 1, exp: "Yesterday changes to 'the day before' or 'the previous day'. | Yesterday, 'the day before' గా మారుతుంది." },
+        { q: "16. 'What is your name?' he asked.", options: ["He asked what was my name.", "He asked what my name was.", "He asked my name is what.", "He told what my name was."], correct: 1, exp: "In WH-questions, the WH-word itself acts as a linker. | WH-ప్రశ్నలలో ఆ పదమే లింకర్ గా పనిచేస్తుంది." },
+        { q: "17. The captain said, 'Bravo! You have done well.'", options: ["The captain said bravo they did well.", "The captain applauded them saying that they had done well.", "The captain told they had done well.", "None"], correct: 1, exp: "'Bravo' changes to 'applauded someone saying'. | మెచ్చుకునేటప్పుడు 'applauded' వాడటం ఉత్తమం." },
+        { q: "18. He said, 'I may come tonight.'", options: ["He said that he might come tonight.", "He said that he might come that night.", "He said that he may come that night.", "He told he might come night."], correct: 1, exp: "May changes to 'might' and tonight to 'that night'. | 'May' - 'might' గా, 'tonight' - 'that night' గా మారుతాయి." },
+        { q: "19. 'Go home,' said the mother.", options: ["The mother told to go home.", "The mother ordered to go home.", "The mother said go home.", "The mother told me to go home."], correct: 3, exp: "Imperative: Reporting verb + Object + to + V1. | ఒకరికి చెప్పినట్లుగా (to go home) ఉండాలి." },
+        { q: "20. She said, 'I was waiting for you.'", options: ["She said that she was waiting for me.", "She said that she had been waiting for me.", "She said that she is waiting for me.", "She told she waited for me."], correct: 1, exp: "Past Continuous (was + V-ing) changes to Past Perfect Continuous (had been + V-ing). | Past Continuous, Past Perfect Continuous గా మారుతుంది." },
+        { q: "21. 'Open the window,' he said.", options: ["He said to open the window.", "He told me to open the window.", "He ordered that open window.", "Both 1 and 2"], correct: 3, exp: "Standard imperative conversion. | ఆజ్ఞాపక వాక్యాన్ని 'to + V1' తో కలుపుతాము." },
+        { q: "22. He said to me, 'I don't believe you.'", options: ["He told me that he didn't believe me.", "He told me that he doesn't believe me.", "He told me that he didn't believe you.", "He said he didn't believe me."], correct: 0, exp: "Do not (Simple Present) changes to 'did not' (Simple Past). | 'Don't', 'didn't' గా మారుతుంది." },
+        { q: "23. He asked, 'Must I go?'", options: ["He asked if he must go.", "He asked if he had to go.", "He asked if he will go.", "None"], correct: 1, exp: "'Must' often changes to 'had to' in Indirect speech. | 'Must', 'had to' గా మారడం సహజం." },
+        { q: "24. She said, 'How beautiful the flower is!'", options: ["She said the flower is very beautiful.", "She exclaimed that the flower was very beautiful.", "She exclaimed how beautiful was the flower.", "None"], correct: 1, exp: "Exclamatory sentences become assertive with 'very/great'. | ఆశ్చర్యార్థక వాక్యం సాధారణ వాక్యంగా మారుతుంది." },
+        { q: "25. He said, 'I am going to Delhi.'", options: ["He said that he was going to Delhi.", "He said that he is going to Delhi.", "He said that he had been going to Delhi.", "He told he was going to Delhi."], correct: 0, exp: "Am going -> was going. | Present continuous -> Past continuous." },
+        { q: "26. He said, 'I shall be there.'", options: ["He said that he will be there.", "He said that he would be there.", "He said that he should be there.", "He told he would be there."], correct: 1, exp: "Shall changes to 'would' when it indicates future. | భవిష్యత్తును తెలిపే 'shall', 'would' గా మారుతుంది." },
+        { q: "27. My friend said, 'I have been waiting for an hour.'", options: ["My friend said that he has been waiting for an hour.", "My friend said that he had been waiting for an hour.", "My friend told he was waiting for an hour.", "None"], correct: 1, exp: "Present Perfect Continuous changes to Past Perfect Continuous. | టెన్స్ మార్పు గమనించండి." },
+        { q: "28. He said, 'The Earth is round.'", options: ["He said that the Earth was round.", "He said that the Earth is round.", "He told the Earth is round.", "None"], correct: 1, exp: "Scientific fact, no change in tense. | భూమి గుండ్రంగా ఉంటుంది (నిజం), కాబట్టి టెన్స్ మారదు." },
+        { q: "29. 'Stand up,' the teacher said.", options: ["The teacher said to stand up.", "The teacher ordered the student to stand up.", "The teacher told stand up.", "Both 1 and 2"], correct: 3, exp: "Imperative sentences use ordered/told + to V1. | ఆజ్ఞాపక వాక్యాల నిర్మాణం." },
+        { q: "30. He said, 'I work in a bank.'", options: ["He said that he worked in a bank.", "He said that he works in a bank.", "He said that he was working in a bank.", "He told he worked in a bank."], correct: 0, exp: "Simple Present (work) changes to Simple Past (worked). | 'Work' - 'worked' గా మారుతుంది." }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+                <div class="explanation"><strong>Rule / వివరణ:</strong> ${q.exp}</div>
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/questions.length)*100).toFixed(0)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30. / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
